@@ -1,20 +1,24 @@
+import com.android.build.api.artifact.SingleArtifact
+
 plugins {
     id 'com.android.application'
-    id 'com.google.gms.google-services'
-    id 'com.google.firebase.crashlytics'
+    id 'com.google.android.gms.oss-licenses-plugin'
 }
-apply plugin: 'com.google.android.gms.oss-licenses-plugin'
 
 android {
     namespace 'com.yangdai.calc'
-    compileSdk 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId "com.yangdai.calc"
         minSdk 28
-        targetSdk 36
-        versionCode 65
-        versionName '7.5'
+        targetSdk = 37
+        versionCode 70
+        versionName '8.0'
     }
 
     androidResources {
@@ -35,44 +39,57 @@ android {
     buildFeatures {
         viewBinding true
     }
-    viewBinding {
-        enabled = true
-    }
-    // 修改发布包名称
-    applicationVariants.configureEach { variant ->
-        variant.outputs.configureEach { output ->
-            def appName = "多功能计算器(Multi-Calculator)" // 替换应用名称
-            def buildType = variant.buildType.name.capitalize() // 获取构建类型的名称并首字母大写
-            def versionName = variant.versionName // 获取版本名称
+}
 
-            outputFileName = "${appName}_${buildType}_${versionName}.apk"
+// 修改发布包名称（AGP 9 新 DSL：通过 androidComponents 监听 APK 产物）
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def apkDirectory = variant.artifacts.get(SingleArtifact.APK.INSTANCE)
+        def builtArtifactsLoader = variant.artifacts.builtArtifactsLoader
+        // Android Studio 的部署流程仍从旧的 intermediates 路径查找标准命名 APK
+        def standardApk = layout.buildDirectory.file("intermediates/apk/${variant.name}/app-${variant.name}.apk")
+        tasks.matching { it.name == "assemble${variant.name.capitalize()}" }.configureEach { assembleTask ->
+            assembleTask.doLast {
+                def builtArtifacts = builtArtifactsLoader.load(apkDirectory.get())
+                if (builtArtifacts == null) return
+                def appName = "多功能计算器(Multi-Calculator)"
+                def buildType = builtArtifacts.variantName.capitalize()
+                builtArtifacts.elements.each { artifact ->
+                    def apkFile = new File(artifact.outputFile)
+                    if (!apkFile.exists()) return
+                    def newApkName = "${appName}_${buildType}_${artifact.versionName}.apk"
+                    def renamedFile = new File(apkFile.parentFile, newApkName)
+                    if (apkFile.canonicalPath != renamedFile.canonicalPath) {
+                        java.nio.file.Files.copy(apkFile.toPath(), renamedFile.toPath(),
+                                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    }
+                    def standardFile = standardApk.get().asFile
+                    if (apkFile.canonicalPath != standardFile.canonicalPath) {
+                        standardFile.parentFile.mkdirs()
+                        java.nio.file.Files.copy(apkFile.toPath(), standardFile.toPath(),
+                                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    }
+                }
+            }
         }
     }
 }
 
 dependencies {
-    implementation(platform('org.jetbrains.kotlin:kotlin-bom:2.2.21'))
-    implementation 'com.tbuonomo:dotsindicator:5.1.0'
-    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+    implementation(platform('org.jetbrains.kotlin:kotlin-bom:2.5.0'))
+    implementation 'com.tbuonomo:dotsindicator:5.1.2'
+    implementation 'com.github.PhilJay.MPAndroidChart:MPChartLib:v4.0.1'
 
-    implementation 'com.google.android.play:app-update:2.1.0'
-    implementation 'com.google.android.gms:play-services-oss-licenses:17.3.0'
-    implementation 'com.google.android.gms:play-services-location:21.3.0'
+    implementation 'com.google.android.gms:play-services-oss-licenses:17.5.3'
+    implementation 'com.google.android.gms:play-services-location:21.4.0'
 
-    implementation platform('com.google.firebase:firebase-bom:34.6.0')
-    implementation 'com.google.firebase:firebase-analytics'
-    implementation 'com.google.firebase:firebase-crashlytics'
-    implementation 'com.google.firebase:firebase-inappmessaging-display'
-
-    implementation 'androidx.browser:browser:1.9.0'
+    implementation 'androidx.browser:browser:1.10.0'
     implementation 'androidx.core:core-splashscreen:1.2.0'
-    implementation 'androidx.activity:activity:1.12.0'
+    implementation 'androidx.activity:activity:1.13.0'
     implementation 'androidx.window:window:1.5.1'
-    implementation 'androidx.appcompat:appcompat:1.7.1'
-    // com.google.android.material:material 1.11.0 has bug with Material 3 Color
-    //noinspection GradleDependency
-    implementation 'com.google.android.material:material:1.10.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
     implementation 'androidx.preference:preference:1.2.1'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.recyclerview:recyclerview:1.4.0'

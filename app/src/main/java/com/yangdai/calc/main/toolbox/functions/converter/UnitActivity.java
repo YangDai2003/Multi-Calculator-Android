@@ -188,7 +188,7 @@ public class UnitActivity extends BaseFunctionActivity implements View.OnClickLi
         ListPopupWindow listPopupWindow = new ListPopupWindow(this);
         listPopupWindow.setAnchorView(view);
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                com.google.android.material.R.layout.support_simple_spinner_dropdown_item, items);
+                android.R.layout.simple_spinner_dropdown_item, items);
         listPopupWindow.setAdapter(adapter);
         listPopupWindow.setOnItemClickListener((parent, view1, position, id) -> {
             if (isInput) {

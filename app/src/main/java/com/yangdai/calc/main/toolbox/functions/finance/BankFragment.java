@@ -25,8 +25,10 @@ import com.github.mikephil.charting.components.Legend;
 import com.github.mikephil.charting.data.PieData;
 import com.github.mikephil.charting.data.PieDataSet;
 import com.github.mikephil.charting.data.PieEntry;
-import com.github.mikephil.charting.formatter.ValueFormatter;
+import com.github.mikephil.charting.data.Entry;
+import com.github.mikephil.charting.formatter.IValueFormatter;
 import com.github.mikephil.charting.utils.ColorTemplate;
+import com.github.mikephil.charting.utils.ViewPortHandler;
 import com.google.android.material.textfield.TextInputEditText;
 import com.yangdai.calc.R;
 import com.yangdai.calc.databinding.FragmentBankBinding;
@@ -87,7 +89,7 @@ public class BankFragment extends Fragment implements TextWatcher {
         String[] arr = new String[]{getString(R.string.monthly), getString(R.string.quarterly), getString(R.string.half)
                 , getString(R.string.yearly), getString(R.string.end)};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, arr);
-        adapter.setDropDownViewResource(com.google.android.material.R.layout.support_simple_spinner_dropdown_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -135,18 +137,23 @@ public class BankFragment extends Fragment implements TextWatcher {
         float principalValue = Float.parseFloat(String.valueOf(principal));
         // 创建饼状图数据项
         ArrayList<PieEntry> entries = new ArrayList<>();
-        entries.add(new PieEntry(interestValue, getString(R.string.total_interest)));
-        entries.add(new PieEntry(principalValue, getString(R.string.principal)));
+        entries.add(new PieEntry(interestValue, getString(R.string.total_interest), null, null));
+        entries.add(new PieEntry(principalValue, getString(R.string.principal), null, null));
         // 创建饼状图数据集
         PieDataSet dataSet = new PieDataSet(entries, "");
-        dataSet.setColors(ColorTemplate.COLORFUL_COLORS);
+        dataSet.setColors(ColorTemplate.INSTANCE.getCOLORFUL_COLORS());
         // 创建饼状图数据对象
         PieData data = new PieData(dataSet);
         data.setValueTextSize(26);
-        data.setValueFormatter(new ValueFormatter() {
+        data.setValueFormatter(new IValueFormatter() {
             @Override
-            public String getFormattedValue(float value) {
+            public String getFormattedValue(float value, Entry<?> entry, int dataSetIndex, ViewPortHandler viewPortHandler) {
                 return String.valueOf(formatNumberFinance(String.valueOf(value)));
+            }
+
+            @Override
+            public String getStackedFormattedValue(float value, int stackIndex, Entry<?> entry, int dataSetIndex, ViewPortHandler viewPortHandler) {
+                return getFormattedValue(value, entry, dataSetIndex, viewPortHandler);
             }
         });
         // 获取饼状图视图

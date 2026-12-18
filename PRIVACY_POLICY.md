@@ -6,15 +6,6 @@ This is an open source Android app developed by Yang Dai. The source code is ava
 
 Multi-Calculator itself does not collect user confidential data and personal information such as address, name and E-Mail.
 
-Third-party SDKs will be explained in the following table:
-
-
-| SDK name | Purpose of using SDK                           | Data collected by SDK                                           |
-|:--------:|------------------------------------------------|-----------------------------------------------------------------|
-| Firebase | Analyze application crashes and ANR situations | Device model, OS version, code crash location and error message |
-
-[Firebase Terms of Service](https://firebase.google.com/terms)
-
 ### Permissions requested in the app
 
 The list of permissions required by the app can be found in the `AndroidManifest.xml` file:
@@ -30,7 +21,6 @@ https://github.com/YangDai2003/Multi-Calculator-Android/blob/1796346f5eeafca8eee
 |                              `android.permission.INTERNET`                              | Used to obtain real-time exchange rate data               |
 |                        `android.permission.SYSTEM_ALERT_WINDOW`                         | Used to evoke third-party application windows             |
 |                       `android.permission.SYSTEM_OVERLAY_WINDOW`                        | Used to provide floating window function                  |
-|                        `com.google.android.gms.permission.AD_ID`                        | Used to declare firebase                                  |
 
  <hr style="border:1px solid gray">
 

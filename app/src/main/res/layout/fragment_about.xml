@@ -50,20 +50,6 @@
             app:drawableStartCompat="@drawable/share"
             app:layout_constraintTop_toBottomOf="@+id/about_rate" />
 
-        <TextView
-            android:id="@+id/about_donate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
-            android:drawablePadding="32dp"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="15dp"
-            android:paddingVertical="16dp"
-            android:text="@string/donate"
-            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-            app:drawableStartCompat="@drawable/donate"
-            app:layout_constraintTop_toBottomOf="@+id/about_share" />
-
         <com.google.android.material.divider.MaterialDivider
             android:id="@+id/category_help_us_separator"
             android:layout_width="match_parent"
@@ -71,7 +57,7 @@
             android:layout_marginVertical="15dp"
             android:alpha="0.5"
             android:backgroundTint="?colorSecondaryContainer"
-            app:layout_constraintTop_toBottomOf="@+id/about_donate" />
+            app:layout_constraintTop_toBottomOf="@+id/about_share" />
 
         <TextView
             android:id="@+id/about_social_category"
@@ -175,20 +161,6 @@
             app:layout_constraintTop_toBottomOf="@+id/about_app_version" />
 
         <TextView
-            android:id="@+id/about_app_update"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
-            android:drawablePadding="32dp"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="15dp"
-            android:paddingVertical="16dp"
-            android:text="@string/check_for_updates"
-            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-            app:drawableStartCompat="@drawable/update"
-            app:layout_constraintTop_toBottomOf="@+id/about_app_osl" />
-
-        <TextView
             android:id="@+id/about_app_more"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -200,7 +172,7 @@
             android:text="@string/get_more_apps"
             android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
             app:drawableStartCompat="@drawable/apps"
-            app:layout_constraintTop_toBottomOf="@+id/about_app_update" />
+            app:layout_constraintTop_toBottomOf="@+id/about_app_osl" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>
